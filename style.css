@@ -13,7 +13,7 @@
   --pink: #d96b72;
   --red: #b52c35;
   --yellow: #e4b94e;
-  /*--blue: #526b69;*/
+  --blue: #526b69;
   --powder-blue: #C4D9EF;
 
   --serif: "Cormorant Garamond", Georgia, serif;
@@ -245,8 +245,10 @@ button {
   align-self: center;
 
   width: 100%;
-  max-width: 280px;
-  height: 350px;
+  /*max-width: 280px;
+  height: 350px;*/
+  max-width: 350px;
+  height: 390px;
   object-fit: cover;
   margin: 0;
 
@@ -501,13 +503,15 @@ h1 span {
   transform: rotate(8deg);
 }
 
-/* Add a second little flash-style flower using CSS */
-.hero::after {
+/* Add little flash-style flowers using CSS */
+/*.hero::after {
   content: "✿";
 
   position: absolute;
   right: 20vw;
   bottom: 15vh;
+  right: 50vw;
+  bottom: 18vh;
 
   color: var(--pink);
 
@@ -517,6 +521,22 @@ h1 span {
   transform: rotate(-12deg);
 }
 
+.hero::before {
+  content: "✿";
+
+  position: absolute;
+  right: 20vw;
+  bottom: 15vh;
+  right: 65vw;
+  bottom: 25vh;
+
+  color: var(--red);
+
+  font-family: var(--serif);
+  font-size: 90px;
+
+  transform: rotate(12deg);
+}*/
 
 /* =====================================================
    STATEMENT / WHAT?! SECTION
@@ -938,8 +958,9 @@ h1 span {
   letter-spacing: -0.055em;
 }
 
-.rsvp button {
+.rsvp-button {
   /*margin-top: 70px;*/
+  display: inline-block;
   margin-top: 70px;
   padding: 15px 26px;
 
@@ -950,7 +971,6 @@ h1 span {
   color: var(--ink);
 
   cursor: pointer;
-
   font-family: var(--mono);
   font-size: 24px;
   letter-spacing: 0.12em;
@@ -962,7 +982,7 @@ h1 span {
     background 150ms ease;
 }
 
-.rsvp button:hover {
+.rsvp-button:hover {
   background: var(--yellow);
   transform: rotate(2deg) translateY(-3px);
 }
@@ -1351,8 +1371,8 @@ footer p {
     font-size: 95px;
   }
 
-  .rsvp button {
-    margin-top: 55px;
+  .rsvp-button {
+  margin-top: 55px;
   }
 
   .rsvp::after {
