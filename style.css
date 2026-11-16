@@ -544,6 +544,149 @@ h1 span {
 
 .statement {
   min-height: 80vh;
+  padding: 10vw 6vw;
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
+
+  align-items: center;
+  gap: 3vw;
+
+  border-bottom: 1px solid var(--ink);
+}
+
+.statement-text {
+  grid-column: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.statement-text > .section-label {
+  margin-left: 0;
+}
+
+.statement-gallery {
+  grid-column: 2;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  justify-self: center;
+}
+
+.statement-music {
+  grid-column: 3;
+  width: 100%;
+  min-width: 0;
+  align-self: center;
+}
+
+.statement h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.5vw, 54px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.statement-copy {
+  max-width: 330px;
+  margin: 25px 0 0;
+  font-family: var(--typewriter);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.statement-gallery .slideshow {
+  width: 100%;
+}
+
+.statement-gallery .slides {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.statement-gallery .slide-counter {
+  text-align: center;
+}
+
+.music-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  margin: 0 0 15px;
+  color: var(--green);
+}
+
+.statement-music iframe {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+}
+/* TABLET */
+@media (max-width: 900px) {
+  .statement {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 25px;
+    padding: 100px 6vw;
+  }
+
+  .statement-text {
+    grid-column: 1 / -1;
+  }
+
+  .statement-gallery {
+    grid-column: 1;
+  }
+
+  .statement-music {
+    grid-column: 2;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .statement {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 80px 25px;
+    padding-bottom: 100px;
+  }
+
+  .statement-text,
+  .statement-gallery,
+  .statement-music {
+    grid-column: 1;
+  }
+
+  .statement-text {
+    grid-row: 1;
+  }
+
+  .statement-gallery {
+    grid-row: 2;
+  }
+
+  .statement-music {
+    grid-row: 3;
+  }
+
+  .statement h2 {
+    font-size: clamp(42px, 12vw, 60px);
+  }
+
+  .statement-gallery {
+    max-width: 420px;
+  }
+}   
+/*.statement {
+  min-height: 80vh;
   padding: 12vw 8vw;
   position: relative;
   display: grid;
@@ -598,7 +741,7 @@ h1 span {
 
 .statement-gallery .slide-counter {
   text-align: center;
-}
+}*/
 
 /* Decorative corner flower */
 .statement::after {
@@ -1232,9 +1375,9 @@ footer p {
   }
 
 
-  /* ---------- Statement ---------- */
-
-  .statement,
+  /* ---------- Statement - 261116 moved this mobile stuff to main statement section ---------- */
+  
+  /*.statement,
   .travel,
   .rsvp {
     grid-template-columns: 1fr;
@@ -1268,7 +1411,7 @@ footer p {
     font-size: 50px;
     right: 8vw;
     bottom: 5vw;
-  }
+  }*/
 
 
 /* =====================================================
