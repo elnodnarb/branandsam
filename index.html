@@ -129,12 +129,13 @@
           </button>
     
           <div class="slides">
+            <!-- Images are loaded automatically -->
+            <!-- 
             <img src="images/IMG_4300.jpeg" alt="Sam and Bran" class="slide active">
             <img src="images/IMG_5241.jpeg" alt="Sam and Bran" class="slide">
             <img src="images/IMG_5433.jpeg" alt="Sam and Bran" class="slide">
-            <!-- <img src="images/IMG_4300.jpeg" alt="Sam and Bran" class="slide"> -->
             <img src="images/IMG_4757.jpeg" alt="Sam and Bran" class="slide">
-            <img src="images/IMG_4918.jpeg" alt="Sam and Bran" class="slide">
+            <img src="images/IMG_4918.jpeg" alt="Sam and Bran" class="slide"> -->
           </div>
     
           <button class="slide-arrow next" aria-label="Next photo">
@@ -142,8 +143,14 @@
           </button>
         </div>
     
+        <!--
         <p class="slide-counter">
           <span id="current-slide">01</span> / N
+        </p>
+        -->
+        <p class="slide-counter">
+          <span id="current-slide">01</span> /
+          <span id="total-slides">00</span>
         </p>
       </div>
       <!-- -----------PLAYLIST------------- -->
@@ -246,7 +253,7 @@
           href="https://www.zola.com/wedding/branandsam"
           target="_blank"
           rel="noopener noreferrer">
-          RSVP →
+          RSVP/Registry →
         </a>
       </div>  
       <a class="scroll-link" href="#lore">SCROLL ↓</a>
@@ -272,7 +279,7 @@
     
           <br><br>
     
-          Sam was smitten by Bran's conservative values, commitment to luxury brands, and tolerance to being licked by Andy.
+          Sam was smitten by Bran's mischievous smirk, commitment to luxury brands, and tolerance to being licked by Andy.
     
           <br><br>
     
@@ -321,11 +328,104 @@
       </a>
     </p>
   </footer>
+
+<script>
+  const GITHUB_USERNAME = "elnodnarb";
+  const REPOSITORY_NAME = "branandsam";
+  const IMAGE_FOLDER = "images";
+
+  async function loadSlideshow() {
+    const apiURL =
+      `https://api.github.com/repos/${GITHUB_USERNAME}/${REPOSITORY_NAME}/contents/${IMAGE_FOLDER}`;
+
+    const slidesContainer = document.getElementById('slides');
+    const counter = document.getElementById('current-slide');
+    const totalCounter = document.getElementById('total-slides');
+
+    try {
+      const response = await fetch(apiURL);
+
+      if (!response.ok) {
+        throw new Error("Unable to load images from GitHub.");
+      }
+
+      const files = await response.json();
+
+      const images = files
+        .filter(file =>
+          file.type === "file" &&
+          /\.(jpe?g|png|gif|webp)$/i.test(file.name)
+        )
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      if (images.length === 0) {
+        slidesContainer.textContent = "No images found.";
+        return;
+      }
+
+      // Create slides automatically
+      images.forEach((image, index) => {
+        const img = document.createElement('img');
+
+        img.src = image.download_url;
+        img.alt = "Sam and Bran";
+        img.className = "slide";
+
+        if (index === 0) {
+          img.classList.add('active');
+        }
+
+        slidesContainer.appendChild(img);
+      });
+
+      // Initialize slideshow navigation
+      const slides = document.querySelectorAll('.slide');
+      const prevButton = document.querySelector('.slide-arrow.prev');
+      const nextButton = document.querySelector('.slide-arrow.next');
+
+      let currentIndex = 0;
+
+      function showSlide(index) {
+        slides[currentIndex].classList.remove('active');
+
+        currentIndex = (index + slides.length) % slides.length;
+
+        slides[currentIndex].classList.add('active');
+
+        counter.textContent =
+          String(currentIndex + 1).padStart(2, '0');
+      }
+
+      totalCounter.textContent =
+        String(slides.length).padStart(2, '0');
+
+      prevButton.addEventListener('click', () => {
+        showSlide(currentIndex - 1);
+      });
+
+      nextButton.addEventListener('click', () => {
+        showSlide(currentIndex + 1);
+      });
+
+      // Automatic slideshow (4-second intervals)
+      setInterval(() => {
+        showSlide(currentIndex + 1);
+      }, 4000);
+
+    } catch (error) {
+      console.error(error);
+      slidesContainer.textContent = "Unable to load slideshow.";
+    }
+  }
+
+  loadSlideshow();
+</script>
+
   
 </body>
 
 <!-- -----------DIVDER------------- -->
-
+<!-- 
 <script>
   const slides = document.querySelectorAll('.slide');
   const prevButton = document.querySelector('.slide-arrow.prev');
@@ -356,6 +456,6 @@
   showSlide(currentIndex + 1);
 }, 4000);
 
-</script>
+</script> -->
 
 </html>
