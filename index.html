@@ -23,7 +23,7 @@
       <a href="#WHAT!?">00 / WHAT!?</a>
       <a href="#details">01 / DETAILS</a>
       <a href="#travel">02 / TRAVEL</a>
-      <a href="#rsvp">03 / RSVP</a>
+      <a href="#rsvp">03 / RSVP + REGISTRY</a>
       <a href="#lore">04 / LORE</a>
     </nav>
   </header>
@@ -200,7 +200,7 @@
                 - Drinks, food, karaoke
               </p>
               <p>When: Friday, April 16, 2027 (time tbd)</p>
-              <p>Attire: Shirt and shoes required</p>
+              <p>Attire: Dressy casual</p>
               
             </div>
           </div>
@@ -216,7 +216,7 @@
                 </a>
               </p>
               <p>When: Saturday, April 17, 2027 (time tbd)</p>
-              <p>Attire: Spring cocktail or whatever</p>
+              <p>Attire: Semi-formal</p>
             </div>
           </div>
     
@@ -351,17 +351,18 @@
 
       const files = await response.json();
 
+      const excludedImages = [
+        "wood-dog.png",
+        "wood-dog.png"
+      ];
+
       const images = files
         .filter(file =>
           file.type === "file" &&
-          /\.(jpe?g|png|gif|webp)$/i.test(file.name)
+          /\.(jpe?g|png|gif|webp)$/i.test(file.name) &&
+          !excludedImages.includes(file.name)
         )
         .sort((a, b) => a.name.localeCompare(b.name));
-
-      if (images.length === 0) {
-        slidesContainer.textContent = "No images found.";
-        return;
-      }
 
       // Create slides automatically
       images.forEach((image, index) => {
